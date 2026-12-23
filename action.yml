@@ -1,6 +1,6 @@
 name: 'Spork HTML to PDF'
 author: 'Spork (Family Media LLC)'
-description: 'Render HTML, local .html files, or public URLs to print-ready Chromium PDFs in GitHub Actions with zero Puppeteer install (Node 24, zero dependencies).'
+description: 'Render HTML, .html files, or public URLs to print-ready Chromium PDFs with Spork (Node 24, zero dependencies).'
 branding:
   icon: 'file-text'
   color: 'yellow'
