@@ -1,0 +1,82 @@
+name: 'Spork HTML to PDF'
+author: 'Spork (Family Media LLC)'
+description: 'Render HTML, local .html files, or public URLs to print-ready Chromium PDFs in GitHub Actions with zero Puppeteer install (Node 24, zero dependencies).'
+branding:
+  icon: 'file-text'
+  color: 'yellow'
+
+inputs:
+  url:
+    description: 'Public http(s) URL to render as PDF (mutually exclusive with html and html-file).'
+    required: false
+  html:
+    description: 'Raw HTML string to render as PDF (mutually exclusive with url and html-file).'
+    required: false
+  html-file:
+    description: 'Path to a local .html file to render as PDF (mutually exclusive with url and html).'
+    required: false
+  api-key:
+    description: 'Spork API key (pass ${{ secrets.SPORK_API_KEY }} or set SPORK_API_KEY env). Omit only when sandbox is true.'
+    required: false
+  sandbox:
+    description: 'Set to "true" to use the keyless /v1/try/pdf sandbox (10 free credits/week, 256 KB HTML cap, no account required).'
+    required: false
+    default: 'false'
+  output-path:
+    description: 'File path where the rendered PDF will be written.'
+    required: false
+    default: 'output.pdf'
+  format:
+    description: 'Paper size: a4, letter, legal, tabloid, a5 (default: a4).'
+    required: false
+    default: 'a4'
+  landscape:
+    description: 'Landscape orientation ("true" or "false").'
+    required: false
+    default: 'false'
+  print-background:
+    description: 'Render CSS background colors and images ("true" or "false").'
+    required: false
+    default: 'true'
+  block-banners:
+    description: 'Hide cookie banners when rendering a URL ("true" or "false").'
+    required: false
+    default: 'false'
+  margin:
+    description: 'Optional margins as JSON (e.g. {"top":"20mm","bottom":"20mm"}) or uniform value (e.g. "16mm"). Authenticated accounts only.'
+    required: false
+  header-html:
+    description: 'Optional repeating page header HTML (authenticated accounts only).'
+    required: false
+  footer-html:
+    description: 'Optional repeating page footer HTML (authenticated accounts only).'
+    required: false
+  store:
+    description: 'Set to "false" (default) for zero-retention binary streaming, or "true" to also return a 24h signed URL.'
+    required: false
+    default: 'false'
+  idempotency-key:
+    description: 'Optional 8-128 character Idempotency-Key for safe retries.'
+    required: false
+  base-url:
+    description: 'Spork API base URL.'
+    required: false
+    default: 'https://api.spork.run'
+
+outputs:
+  path:
+    description: 'Local file path of the saved PDF.'
+  url:
+    description: 'Signed download URL (when store is true or sandbox mode is used).'
+  bytes:
+    description: 'Output PDF size in bytes.'
+  credits-used:
+    description: 'Spork credits charged for the call.'
+  latency-ms:
+    description: 'Server render latency in milliseconds.'
+  job-id:
+    description: 'Spork job identifier.'
+
+runs:
+  using: 'node24'
+  main: 'dist/index.mjs'
